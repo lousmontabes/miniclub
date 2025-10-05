@@ -1,0 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap");
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: "Inconsolata", sans-serif;
+}
+
+.jump {
+  display: inline-block;
+  font-family: "Pixelify Sans", sans-serif;
+  cursor: pointer;
+}
+
+.jump.animate {
+  animation: jump-animation 0.2s ease;
+}
+
+@keyframes jump-animation {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
