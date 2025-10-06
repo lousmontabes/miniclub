@@ -12,6 +12,7 @@
   display: inline-block;
   font-family: "Pixelify Sans", sans-serif;
   cursor: pointer;
+  transform: translateY(0);
 }
 
 .jump.animate {

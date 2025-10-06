@@ -49,7 +49,7 @@ function App() {
     },
   ];
 
-  const [isHovered, setIsHovered] = useState(true);
+  const [isHovered, setIsHovered] = useState(false);
   const [currentCommunity, setCurrentCommunity] = useState(null);
   const [currentPost, setCurrentPost] = useState(null);
 
@@ -58,23 +58,24 @@ function App() {
   // Optionally, you can use useEffect to reset isHovered to false after a delay
   // For example:
   useEffect(() => {
-    const timer = setTimeout(() => setIsHovered(false), 1200);
-    return () => clearTimeout(timer);
+    animateTitle();
   }, []);
 
   const openCommunity = (id) => {
     setCurrentCommunity(communities.find((c) => c.id === id));
   };
 
+  const animateTitle = () => {
+    if (isHovered) return;
+    setIsHovered(true);
+    setTimeout(() => setIsHovered(false), 700);
+  };
+
   return (
     <>
       <div className="flex items-center gap-6 justify-center h-screen p-4">
         <div className="flex flex-col gap-3 mb-6">
-          <div
-            className=""
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
+          <div className="" onMouseEnter={animateTitle}>
             {title.split("").map((char, idx) => (
               <div
                 key={idx}
@@ -113,6 +114,7 @@ function App() {
               onClick={() => {
                 setCurrentCommunity(null);
                 setCurrentPost(null);
+                animateTitle();
               }}
               aria-label="Close community pane"
             >
